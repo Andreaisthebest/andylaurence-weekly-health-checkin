@@ -298,7 +298,43 @@ def timeline_chart(recent, y_col, title, goal=None, color="#667eea", bar=False):
 
 def main():
     st.set_page_config(page_title="Weekly Health Dashboard", page_icon="💪", layout="wide", initial_sidebar_state="collapsed")
-    st.markdown("<style>.block-container{padding-top:1.5rem;} h1{font-weight:800!important;}</style>", unsafe_allow_html=True)
+    st.markdown(
+        """
+        <style>
+        .block-container { padding-top: 1rem; padding-bottom: 2rem; }
+        h1 { font-weight: 800 !important; }
+
+        /* Mobile layout */
+        @media (max-width: 768px) {
+          .block-container {
+            padding-left: 0.75rem !important;
+            padding-right: 0.75rem !important;
+            padding-top: 0.75rem !important;
+          }
+          h1 { font-size: 1.5rem !important; line-height: 1.25 !important; }
+          h3 { font-size: 1.05rem !important; }
+          p, label, .stMarkdown { font-size: 0.95rem !important; }
+
+          /* Stack columns so goal cards are full width */
+          [data-testid="stHorizontalBlock"] {
+            flex-direction: column !important;
+            gap: 0.5rem !important;
+          }
+          [data-testid="column"] {
+            width: 100% !important;
+            flex: 1 1 100% !important;
+            min-width: 100% !important;
+          }
+
+          /* Slightly tighter cards */
+          div[style*="border-radius:16px"] {
+            margin-bottom: 0.4rem !important;
+          }
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
     st.markdown("# 💪 Weekly Health Dashboard")
     st.caption("Live from your Google Sheet · Updated by the Monday automation")
