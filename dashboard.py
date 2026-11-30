@@ -11,9 +11,9 @@ import plotly.graph_objects as go
 import requests
 import streamlit as st
 
-CLIENT_ID = "839059619476-akd3appieq2pthhm7ii0je71bcubmj68.apps.googleusercontent.com"
-CLIENT_SECRET = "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"
-SHEETS_REFRESH_TOKEN = "1//04Hnv5owE8gZ6CgYIARAAGAQSSQF-L9IrNOfQT9IqngLAVJdvpWb5plrecAljXT2miqN7LFqs2qHGzArSc1t0KJAF-qRKn7V2A6rl9_TjZk5fS92nofRI0q1-CDA"
+CLIENT_ID = st.secrets["CLIENT_ID"]
+CLIENT_SECRET = st.secrets["CLIENT_SECRET"]
+SHEETS_REFRESH_TOKEN = st.secrets["SHEETS_REFRESH_TOKEN"]
 
 DATA_SPREADSHEET_ID = "1nN5zg7MSF77pplDeMJdSmHkYzhEj8EIUBJpVxeux-Jk"
 DATA_SHEET_NAME = "Form Responses 1"
