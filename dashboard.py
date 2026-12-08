@@ -475,33 +475,53 @@ def main():
     st.markdown("### 🎯 Weekly coaching")
     st.write("Reflect on the week. Answers are saved to your coaching spreadsheet.")
 
-    with st.form("coaching_form"):
-        highlight = st.text_area("Highlight of the week", height=70)
-        worked = st.text_area("What worked well?", height=70)
-        didnt = st.text_area("What didn't work well?", height=70)
-        learned = st.text_area("What did I learn?", height=70)
-        next_focus = st.text_area("What are my goals / focus next week?", height=70)
-        submitted = st.form_submit_button("Save answers & get advice", type="primary")
+    # Track whether this session already submitted
+    if "coaching_submitted" not in st.session_state:
+        st.session_state.coaching_submitted = False
 
-    if submitted:
-        try:
-            save_coaching_answers(
-                str(period),
-                highlight.strip(), worked.strip(), didnt.strip(),
-                learned.strip(), next_focus.strip(),
-            )
-            st.success("Answers saved to your coaching spreadsheet.")
-        except Exception as e:
-            st.warning(f"Could not save to coaching sheet: {e}")
+    if st.session_state.coaching_submitted:
+        st.success("Your coaching answers were saved.")
+        if st.button("Write another reflection"):
+            st.session_state.coaching_submitted = False
+            st.rerun()
+    else:
+        with st.form("coaching_form", clear_on_submit=True):
+            highlight = st.text_area("Highlight of the week", height=70)
+            worked = st.text_area("What worked well?", height=70)
+            didnt = st.text_area("What didn't work well?", height=70)
+            learned = st.text_area("What did I learn?", height=70)
+            next_focus = st.text_area("What are my goals / focus next week?", height=70)
+            submitted = st.form_submit_button("Save answers & get advice", type="primary")
 
+        if submitted:
+            try:
+                save_coaching_answers(
+                    str(period),
+                    highlight.strip(),
+                    worked.strip(),
+                    didnt.strip(),
+                    learned.strip(),
+                    next_focus.strip(),
+                )
+                st.session_state.coaching_submitted = True
+                st.session_state.coaching_advice = build_motivational_advice(
+                    latest, score_hits, score_total
+                )
+                st.rerun()
+            except Exception as e:
+                st.warning(f"Could not save to coaching sheet: {e}")
+
+    # Show advice after a successful save
+    if st.session_state.get("coaching_advice"):
         st.markdown("#### Advice")
-        advice = build_motivational_advice(latest, score_hits, score_total)
         st.markdown(
             f'<div style="background:linear-gradient(135deg,#11998e15,#38ef7d15);border-left:4px solid #11998e;'
-            f'border-radius:12px;padding:16px 20px;font-size:1.05rem;line-height:1.55;">{advice}</div>',
+            f'border-radius:12px;padding:16px 20px;font-size:1.05rem;line-height:1.55;">'
+            f'{st.session_state.coaching_advice}</div>',
             unsafe_allow_html=True,
         )
         st.caption("Motivational guidance based on your numbers — not medical advice.")
+
 
     with st.expander("Full history (last 20 weeks)"):
         show_cols = ["timestamp", "date_range", "weekly_steps", "active_minutes",
